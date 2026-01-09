@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Play Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌤️ Weather Play Predictor</h1>
+    <p>Choose the current weather conditions to see if you can play outside!</p>
+
+    <div class="form-group">
+        <label for="outlook">Outlook:</label>
+        <select id="outlook">
+            <option>Sunny</option>
+            <option>Overcast</option>
+            <option>Rain</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="temperature">Temperature:</label>
+        <select id="temperature">
+            <option>Hot</option>
+            <option>Mild</option>
+            <option>Cool</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="humidity">Humidity:</label>
+        <select id="humidity">
+            <option>High</option>
+            <option>Normal</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="wind">Wind:</label>
+        <select id="wind">
+            <option>Weak</option>
+            <option>Strong</option>
+        </select>
+    </div>
+
+    <button onclick="sendData()">Predict</button>
+
+    <h2 id="output"></h2>
+</div>
+
+<script>
+function sendData() {
+    fetch("/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            outlook: outlook.value,
+            temperature: temperature.value,
+            humidity: humidity.value,
+            wind: wind.value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("output").innerText =
+            "Play Outside: " + data.result;
+    });
+}
+</script>
+
+</body>
+</html>
